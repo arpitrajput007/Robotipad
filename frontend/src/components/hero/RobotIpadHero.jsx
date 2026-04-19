@@ -225,17 +225,35 @@ export default function RobotIpadHero() {
               {/* Robot image fills the 1:1 stage */}
               <div className="absolute inset-0 pointer-events-none" aria-hidden>
                 {robotChecked && robotOk ? (
-                  <img
-                    src="/robot-mascot.png"
-                    alt=""
-                    className="absolute inset-0 w-full h-full object-contain float-slow"
-                    data-testid="robot-image"
-                    style={{
-                      mixBlendMode: "screen",
-                      filter:
-                        "drop-shadow(0 40px 80px rgba(34,211,238,.35)) drop-shadow(0 20px 60px rgba(168,85,247,.35))",
-                    }}
-                  />
+                  <>
+                    <img
+                      src="/robot-mascot.png"
+                      alt=""
+                      className="absolute inset-0 w-full h-full object-contain float-slow"
+                      data-testid="robot-image"
+                      style={{
+                        filter:
+                          "drop-shadow(0 40px 80px rgba(34,211,238,.35)) drop-shadow(0 20px 60px rgba(168,85,247,.35))",
+                      }}
+                    />
+                    {/* Glowing blinking eyes overlaid on the visor */}
+                    <div
+                      className="absolute inset-0 pointer-events-none"
+                      data-testid="robot-eyes-layer"
+                      style={{ animation: "float 6s ease-in-out infinite" }}
+                    >
+                      <span
+                        className="absolute robot-eye"
+                        data-testid="robot-eye-left"
+                        style={{ left: "44%", top: "18.5%" }}
+                      />
+                      <span
+                        className="absolute robot-eye"
+                        data-testid="robot-eye-right"
+                        style={{ left: "53%", top: "18.5%" }}
+                      />
+                    </div>
+                  </>
                 ) : (
                   <RobotFallback />
                 )}
@@ -246,10 +264,10 @@ export default function RobotIpadHero() {
               <div
                 className="absolute z-10"
                 style={{
-                  left: "22%",
-                  top: "47%",
-                  width: "56%",
-                  height: "38%",
+                  left: "21%",
+                  top: "44%",
+                  width: "58%",
+                  height: "40%",
                 }}
                 data-testid="ipad-stage"
               >

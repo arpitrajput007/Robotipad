@@ -1,9 +1,10 @@
-"""Regenerate robot mascot with arms clearly extended holding a landscape tablet."""
+"""Regenerate robot with sharper robotic body, then chroma-key the black bg to transparent."""
 import asyncio
 import os
 from pathlib import Path
 
 from dotenv import load_dotenv
+from PIL import Image
 from emergentintegrations.llm.openai.image_generation import OpenAIImageGeneration
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -12,23 +13,25 @@ load_dotenv(ROOT / "backend" / ".env")
 OUT_PATH = ROOT / "frontend" / "public" / "robot-mascot.png"
 
 PROMPT = (
-    "A cute chubby 3D cartoon robot mascot, centered, front view. "
-    "The robot is holding a LARGE HORIZONTAL LANDSCAPE tablet (like an iPad Pro in landscape mode) "
-    "with BOTH HANDS clearly visible gripping the left and right edges of the tablet at chest height. "
-    "Robot arms are clearly extended forward and to the sides — hands/fingers visible wrapping around the tablet's edges. "
-    "The tablet screen is PURE SOLID BLACK (#000000), completely blank, matte, no text, no UI, no icons, no reflection — "
-    "just a solid black rectangle that occupies the full landscape tablet area (we will composite a dashboard on top later). "
-    "Robot body: soft matte off-white / light gray plastic, friendly oversized rounded-square head with big glowing "
-    "cyan-to-purple-to-pink gradient visor and two bright glowing white round eyes, "
-    "small antenna on top, short stubby legs with small feet slightly visible at the bottom. "
-    "Full body visible from head to feet with comfortable padding. "
-    "Pixar / Apple hero render style, photoreal 3D, soft cyan and magenta rim lights, clean studio lighting. "
-    "Pure solid #000000 black background (no floor, no shadow plate, no scene). "
-    "1:1 square frame, centered composition, crisp edges, no text anywhere."
+    "A sleek, ANGULAR, HARD-SURFACE 3D robot mascot — futuristic mecha design, not chubby, "
+    "sharp geometric plates and visible panel seams, exposed mechanical joints at shoulders, "
+    "elbows and knees, precise chamfered edges. Front view, full body from head to feet, centered. "
+    "The robot holds a LARGE HORIZONTAL LANDSCAPE tablet at chest height in BOTH HANDS, "
+    "clearly visible angular articulated hands/fingers wrapping around the tablet's left and right edges. "
+    "Tablet screen is PURE MATTE BLACK (#000000), completely blank, no text, no UI, no reflections "
+    "— just a solid black landscape rectangle (content will be composited on top later). "
+    "Robot body: matte white ceramic / brushed aluminum plating with crisp panel lines, subtle cyan accent lighting "
+    "along seams; robotic rectangular head with a wide glossy dark visor that has a cyan-to-purple-to-pink gradient "
+    "glow at the edges (eyes not required — the visor is enough). Small neck articulation visible. "
+    "Short armored legs with mechanical feet. "
+    "Pixar / Apple hero render quality, photoreal 3D render, soft cyan and magenta rim lights, "
+    "crisp studio lighting highlighting edges. "
+    "Pure solid #000000 black background (no floor, no shadow plate, no scene — just the robot on black). "
+    "1:1 square frame, crisp edges, no text anywhere, no logos."
 )
 
 
-async def main() -> None:
+async def _generate() -> bytes | None:
     api_key = os.getenv("EMERGENT_LLM_KEY")
     if not api_key:
         raise RuntimeError("EMERGENT_LLM_KEY missing")
@@ -43,16 +46,48 @@ async def main() -> None:
                 timeout=140,
             )
             if images:
-                OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-                OUT_PATH.write_bytes(images[0])
-                print(f"Saved {len(images[0])} bytes to {OUT_PATH}")
-                return
+                return images[0]
         except asyncio.TimeoutError:
             print("timeout, retry")
         except Exception as e:
             print(f"fail: {str(e)[:180]}")
         await asyncio.sleep(4)
-    print("GAVE UP")
+    return None
+
+
+def chroma_key_black(png_bytes: bytes, threshold: int = 18) -> bytes:
+    """Convert pixels where max(r,g,b) <= threshold to fully transparent,
+    and soften the alpha of dark pixels near the threshold for smooth edges."""
+    from io import BytesIO
+    src = Image.open(BytesIO(png_bytes)).convert("RGBA")
+    w, h = src.size
+    px = src.load()
+    for y in range(h):
+        for x in range(w):
+            r, g, b, _a = px[x, y]
+            lum = max(r, g, b)
+            if lum <= threshold:
+                px[x, y] = (0, 0, 0, 0)
+            elif lum <= threshold + 28:
+                # soft falloff for anti-aliased edges
+                a = int(((lum - threshold) / 28) * 255)
+                px[x, y] = (r, g, b, a)
+    out = BytesIO()
+    src.save(out, format="PNG", optimize=True)
+    return out.getvalue()
+
+
+async def main() -> None:
+    raw = await _generate()
+    if not raw:
+        print("GAVE UP")
+        return
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    # Save pre-processing copy for debugging
+    (OUT_PATH.parent / "robot-mascot-raw.png").write_bytes(raw)
+    keyed = chroma_key_black(raw, threshold=20)
+    OUT_PATH.write_bytes(keyed)
+    print(f"Saved keyed {len(keyed)} bytes to {OUT_PATH}")
 
 
 if __name__ == "__main__":

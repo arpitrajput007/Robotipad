@@ -314,6 +314,48 @@ body {
   animation: float 6s ease-in-out infinite;
 }
 
+/* Robot blinking eyes overlaid on the visor */
+.robot-eye {
+  width: 3.2%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #ffffff 0%,
+    #e0f2fe 35%,
+    #22d3ee 70%,
+    rgba(34, 211, 238, 0.4) 100%
+  );
+  box-shadow:
+    0 0 10px rgba(224, 242, 254, 0.9),
+    0 0 24px rgba(34, 211, 238, 0.7),
+    0 0 44px rgba(168, 85, 247, 0.5);
+  transform-origin: center center;
+  animation: robotBlink 4.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+@keyframes robotBlink {
+  0%,
+  45%,
+  52%,
+  56%,
+  62%,
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  48%,
+  50% {
+    transform: scaleY(0.08);
+    opacity: 0.85;
+  }
+  58%,
+  60% {
+    transform: scaleY(0.08);
+    opacity: 0.85;
+  }
+}
+
 /* Bar grow */
 @keyframes barGrow {
   from {
