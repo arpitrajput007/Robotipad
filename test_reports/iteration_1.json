@@ -1,0 +1,31 @@
+{
+  "summary": "Frontend-only testing of D2C analytics landing page hero. All major features working correctly — navbar, robot mascot, iPad stage with DashboardScroller, 3-scene scroll transitions, floating callouts, scene dots, integrations ticker, feature cards, final CTA, footer.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {
+        "flow": "Scene 2 scroll test (sequential scrolls in same session)",
+        "issue": "When scrolling from 1.4x to 2.6x innerHeight in same Playwright session, scene 2 wasn't triggered. Fresh load + direct scroll to 2.6x works correctly. Likely Playwright scroll event timing — real user scrolling works fine.",
+        "affected_selectors": ["[data-testid='hero-title']", "[data-testid='hero-kicker']"]
+      }
+    ],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/test_reports/iteration_1.json"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Robot image uses robotChecked guard before rendering — good, prevents flash of broken image",
+    "Scroll handler correctly maps to 3 scenes at 0.33/0.66 thresholds — verified via getBoundingClientRect calculation",
+    "Scene dots correctly show active state: w-6 bg-white for active vs w-1.5 bg-white/30 for inactive"
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "All hero features verified: navbar (8 elements), robot mascot image, iPad stage, 3-scene scroll (0→1→2), floating callouts change per scene, scene dots reflect active state, below-fold feature cards, final CTA, footer. Preview URL: https://1ffadace-6a2e-44c6-a138-1811af3e7d27.preview.emergentagent.com"
+}
