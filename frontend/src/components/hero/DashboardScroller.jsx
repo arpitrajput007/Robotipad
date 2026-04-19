@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import IpadFrame from "./IpadFrame";
-import LiveDashboard from "./dashboards/LiveDashboard";
+import ModernDashboard from "./dashboards/ModernDashboard";
 
 const datasets = ["today", "week", "month"];
 
@@ -29,7 +29,7 @@ export default function DashboardScroller({ sceneIndex = 0 }) {
         className="absolute inset-0 pt-3"
         style={{ animation: "fadeInUp 550ms ease both" }}
       >
-        <LiveDashboard dataset={datasets[active]} />
+        <ModernDashboard dataset={datasets[active]} />
       </div>
 
       {prev !== null && (
@@ -38,7 +38,7 @@ export default function DashboardScroller({ sceneIndex = 0 }) {
           className="absolute inset-0 pt-3 pointer-events-none"
           style={{ animation: "fadeOutDown 550ms ease both" }}
         >
-          <LiveDashboard dataset={datasets[prev]} />
+          <ModernDashboard dataset={datasets[prev]} />
         </div>
       )}
 
