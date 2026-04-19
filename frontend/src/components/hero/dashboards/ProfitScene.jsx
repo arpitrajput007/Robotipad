@@ -41,21 +41,21 @@ const bars = [34, 48, 42, 56, 62, 58, 74, 80, 68, 88, 95, 92, 104, 112, 108];
 
 export default function ProfitScene() {
   return (
-    <div className="p-4 space-y-3">
+    <div className="p-3 h-full flex flex-col gap-2">
       <div className="flex items-center justify-between">
         <div>
-          <div className="text-[9px] font-mono tracking-[0.22em] text-white/50">
+          <div className="text-[7px] font-mono tracking-[0.22em] text-white/50">
             DASHBOARD · P&amp;L
           </div>
-          <div className="text-[13px] font-display font-semibold text-white">
+          <div className="text-[11px] font-display font-semibold text-white leading-tight">
             Real profit, last 30 days
           </div>
         </div>
         <div className="flex gap-1">
-          {["7D", "30D", "90D", "All"].map((t, i) => (
+          {["7D", "30D", "90D"].map((t, i) => (
             <span
               key={t}
-              className={`px-2 py-[3px] rounded-md text-[9px] font-mono ${
+              className={`px-1.5 py-[2px] rounded text-[7px] font-mono ${
                 i === 1
                   ? "bg-white/90 text-black"
                   : "bg-white/5 text-white/60 border border-white/10"
@@ -67,48 +67,51 @@ export default function ProfitScene() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2">
+      {/* KPI row — 4 across (landscape) */}
+      <div className="grid grid-cols-4 gap-1.5">
         {kpis.map((k) => {
           const Icon = k.icon;
           return (
             <div
               key={k.label}
-              className="relative rounded-xl border border-white/10 bg-white/[0.03] p-2.5 overflow-hidden"
+              className="rounded-md border border-white/10 bg-white/[0.03] p-1.5 overflow-hidden"
             >
               <div className="flex items-center justify-between">
-                <div className="text-[8px] font-mono tracking-[0.2em] text-white/50">
+                <div className="text-[6px] font-mono tracking-[0.18em] text-white/50 truncate">
                   {k.label}
                 </div>
                 <div
-                  className="h-5 w-5 rounded-md grid place-items-center"
+                  className="h-3 w-3 rounded grid place-items-center"
                   style={{ background: `${k.color}22`, color: k.color }}
                 >
-                  <Icon size={10} />
+                  <Icon size={7} />
                 </div>
               </div>
-              <div className="mt-1.5 font-display text-[18px] font-semibold leading-none text-white">
+              <div className="mt-0.5 font-display text-[11px] font-semibold leading-none text-white">
                 {k.value}
               </div>
-              <div className="mt-1 flex items-center gap-1 text-[9px] font-mono text-emerald-400">
-                <ArrowUpRight size={10} />
-                {k.delta}
+              <div className="flex items-center gap-0.5 text-[6px] font-mono text-emerald-400">
+                <ArrowUpRight size={7} /> {k.delta}
               </div>
-              <div className="mt-1.5 -mx-1">
-                <Sparkline data={k.spark} color={k.color} height={26} width={140} />
+              <div className="-mx-0.5 mt-0.5">
+                <Sparkline data={k.spark} color={k.color} height={14} width={100} />
               </div>
             </div>
           );
         })}
       </div>
 
-      <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-        <div className="flex items-center justify-between mb-2">
-          <div className="text-[10px] font-mono tracking-[0.2em] text-white/50">
+      {/* Profit chart */}
+      <div className="rounded-md border border-white/10 bg-white/[0.03] p-2 flex-1 flex flex-col">
+        <div className="flex items-center justify-between mb-1">
+          <div className="text-[7px] font-mono tracking-[0.18em] text-white/50">
             PROFIT · DAILY
           </div>
-          <div className="text-[9px] font-mono text-white/40">after ads · COGS · fees</div>
+          <div className="text-[6px] font-mono text-white/40">
+            after ads · COGS · fees
+          </div>
         </div>
-        <div className="flex items-end gap-[3px] h-[90px]">
+        <div className="flex items-end gap-[2px] flex-1 min-h-[36px]">
           {bars.map((h, i) => (
             <div
               key={i}
@@ -122,13 +125,13 @@ export default function ProfitScene() {
                 animationDelay: `${i * 40}ms`,
                 boxShadow:
                   i === bars.length - 1
-                    ? "0 0 14px rgba(168,85,247,.55)"
+                    ? "0 0 10px rgba(168,85,247,.55)"
                     : "none",
               }}
             />
           ))}
         </div>
-        <div className="mt-2 flex justify-between text-[8px] font-mono text-white/30">
+        <div className="mt-1 flex justify-between text-[6px] font-mono text-white/30">
           <span>Nov 01</span>
           <span>Nov 15</span>
           <span>Nov 30</span>

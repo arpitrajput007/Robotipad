@@ -195,12 +195,12 @@ body {
   border-radius: 16px;
 }
 
-/* iPad frame */
+/* iPad frame — landscape */
 .ipad-shell {
   position: relative;
-  aspect-ratio: 4 / 5.5;
-  border-radius: 34px;
-  padding: 14px;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  padding: 8px;
   background:
     linear-gradient(145deg, #1b1d2b 0%, #0b0c13 55%, #1b1d2b 100%);
   box-shadow:
@@ -211,11 +211,11 @@ body {
 }
 .ipad-camera {
   position: absolute;
-  top: 6px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 6px;
-  height: 6px;
+  top: 50%;
+  left: 4px;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
   background: #0a0b14;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -225,7 +225,7 @@ body {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 22px;
+  border-radius: 12px;
   overflow: hidden;
   background: #06070d;
   border: 1px solid rgba(255, 255, 255, 0.06);
